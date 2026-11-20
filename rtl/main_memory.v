@@ -1,0 +1,100 @@
+`timescale 1ns / 1ps
+// ============================================================================
+// Module Name:   main_memory
+// Description:   Behavioral DRAM model with configurable latency
+//                - Transfers full cache line (LINE_WORDS * DATA_WIDTH) per transaction
+//                - Parameterized MEM_LATENCY (default: 20 clock cycles)
+//                - Deterministically pre-initialized for self-checking verification
+// ============================================================================
+
+module main_memory #(
+    parameter ADDR_WIDTH  = 32,
+    parameter DATA_WIDTH  = 32,
+    parameter LINE_WORDS  = 4,
+    parameter MEM_LATENCY = 20,
+    parameter MEM_SIZE_KB = 64
+)(
+    input  wire                               clk,
+    input  wire                               rst_n,
+
+    // Memory Request Interface
+    input  wire                               mem_req_valid,
+    input  wire                               mem_req_we,
+    input  wire [ADDR_WIDTH-1:0]              mem_req_addr,
+    input  wire [(LINE_WORDS*DATA_WIDTH)-1:0] mem_req_wdata,
+
+    // Memory Response Interface
+    output reg                                mem_resp_valid,
+    output reg  [(LINE_WORDS*DATA_WIDTH)-1:0] mem_resp_rdata,
+    output wire                               mem_busy
+);
+
+    localparam BYTES_PER_WORD   = DATA_WIDTH / 8;
+    localparam OFFSET_BITS      = $clog2(LINE_WORDS * BYTES_PER_WORD); // 4 bits
+    localparam LINE_WIDTH       = LINE_WORDS * DATA_WIDTH;             // 128 bits
+    localparam NUM_LINES        = (MEM_SIZE_KB * 1024) / (LINE_WORDS * BYTES_PER_WORD); // 4096 lines
+    localparam LINE_ADDR_BITS   = $clog2(NUM_LINES);                   // 12 bits
+
+    reg [LINE_WIDTH-1:0] mem_array [0:NUM_LINES-1];
+
+    reg                    busy;
+    reg [ADDR_WIDTH-1:0]   latched_addr;
+    reg                    latched_we;
+    reg [LINE_WIDTH-1:0]   latched_wdata;
+    reg [31:0]             latency_cnt;
+
+    assign mem_busy = busy;
+
+    wire [LINE_ADDR_BITS-1:0] line_idx = latched_addr[OFFSET_BITS +: LINE_ADDR_BITS];
+
+    integer i, j;
+    // Deterministic memory initialization matching testbench golden model
+    initial begin
+        for (i = 0; i < NUM_LINES; i = i + 1) begin
+            for (j = 0; j < LINE_WORDS; j = j + 1) begin
+                mem_array[i][j*DATA_WIDTH +: DATA_WIDTH] = 32'h5A00_0000 | (((i * LINE_WORDS + j) * 4) & 32'h00FF_FFFF);
+            end
+        end
+    end
+
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            busy           <= 1'b0;
+            mem_resp_valid <= 1'b0;
+            mem_resp_rdata <= {LINE_WIDTH{1'b0}};
+            latency_cnt    <= 32'd0;
+            latched_addr   <= {ADDR_WIDTH{1'b0}};
+            latched_we     <= 1'b0;
+            latched_wdata  <= {LINE_WIDTH{1'b0}};
+        end else begin
+            mem_resp_valid <= 1'b0;
+
+            if (!busy) begin
+                if (mem_req_valid) begin
+                    busy           <= 1'b1;
+                    latched_addr   <= mem_req_addr;
+                    latched_we     <= mem_req_we;
+                    latched_wdata  <= mem_req_wdata;
+                    if (MEM_LATENCY > 1)
+                        latency_cnt <= MEM_LATENCY - 1;
+                    else
+                        latency_cnt <= 32'd0;
+                end
+            end else begin
+                if (latency_cnt > 0) begin
+                    latency_cnt <= latency_cnt - 1;
+                end else begin
+                    busy           <= 1'b0;
+                    mem_resp_valid <= 1'b1;
+
+                    if (latched_we) begin
+                        mem_array[line_idx] <= latched_wdata;
+                    end else begin
+                        mem_resp_rdata <= mem_array[line_idx];
+                    end
+                end
+            end
+        end
+    end
+
+endmodule

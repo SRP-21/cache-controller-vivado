@@ -1,0 +1,5 @@
+Workload,Accesses,Hits,Misses,Writebacks,HitRatePct,AMAT
+Sequential Sweep,128,112,16,0,87.50,4.75
+Strided Sweep,64,32,32,16,50.00,18.50
+Conflict / Thrashing,33,0,33,32,0.00,45.33
+Random Access,500,53,447,160,10.60,28.71

@@ -1,0 +1,48 @@
+# ==============================================================================
+# .gitignore for Vivado Cache Controller Project
+# Keeps: RTL, Testbenches, Scripts, Visualizations (*.png), CSV Metrics, and Summary Reports (*.rpt)
+# Ignores: Generated project files, temporary simulation dumps, bitstreams, and build artifacts
+# ==============================================================================
+
+# Vivado Project & Working Directories
+vivado_proj/
+.Xil/
+xsim.dir/
+hd_visual/
+
+# Vivado Journal, Log, and Session Files
+*.jou
+*.log
+*.str
+*.pb
+*.lpr
+
+# Simulation Waveforms and Transient Data (Keep CSVs and PNGs)
+*.wdb
+*.vcd
+*.wcfg
+
+# Implementation Checkpoints & Bitstreams
+*.dcp
+*.bit
+*.bin
+*.rbt
+*.nky
+*.bgn
+*.drc
+
+# Intermediate Synthesis / Simulation Bloat
+clockInfo.txt
+dfx_runtime.txt
+.gen/
+.ip_user_files/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS Metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
