@@ -46,3 +46,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# ZedBoard bitstream project
+vivado_proj_zedboard/
+bitstream/

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date         : Fri Nov 20 07:44:26 2026
+| Date         : Mon Nov 30 11:10:46 2026
 | Host         : shrirangPC running 64-bit major release  (build 9200)
 | Command      : report_utilization -file C:/Users/shrir/cache_controller_vivado/reports/utilization_route.rpt
 | Design       : cache_controller
@@ -71,9 +71,9 @@ Table of Contents
 +--------------------------------------------+------+-------+------------+-----------+-------+
 |                  Site Type                 | Used | Fixed | Prohibited | Available | Util% |
 +--------------------------------------------+------+-------+------------+-----------+-------+
-| Slice                                      | 2103 |     0 |          0 |      8150 | 25.80 |
-|   SLICEL                                   | 1604 |     0 |            |           |       |
-|   SLICEM                                   |  499 |     0 |            |           |       |
+| Slice                                      | 1991 |     0 |          0 |      8150 | 24.43 |
+|   SLICEL                                   | 1385 |     0 |            |           |       |
+|   SLICEM                                   |  606 |     0 |            |           |       |
 | LUT as Logic                               | 2171 |     0 |          0 |     20800 | 10.44 |
 |   using O5 output only                     |    0 |       |            |           |       |
 |   using O6 output only                     | 2065 |       |            |           |       |
@@ -88,10 +88,10 @@ Table of Contents
 |     using O6 output only                   |    0 |       |            |           |       |
 |     using O5 and O6                        |    0 |       |            |           |       |
 | Slice Registers                            | 5217 |     0 |          0 |     41600 | 12.54 |
-|   Register driven from within the Slice    |  246 |       |            |           |       |
-|   Register driven from outside the Slice   | 4971 |       |            |           |       |
-|     LUT in front of the register is unused | 4247 |       |            |           |       |
-|     LUT in front of the register is used   |  724 |       |            |           |       |
+|   Register driven from within the Slice    |  243 |       |            |           |       |
+|   Register driven from outside the Slice   | 4974 |       |            |           |       |
+|     LUT in front of the register is unused | 4193 |       |            |           |       |
+|     LUT in front of the register is used   |  781 |       |            |           |       |
 +--------------------------------------------+------+-------+------------+-----------+-------+
 
 

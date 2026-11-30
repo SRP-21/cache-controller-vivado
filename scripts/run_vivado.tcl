@@ -53,6 +53,19 @@ set user_xdc_files [glob -nocomplain \
 set default_part "xc7a35tcpg236-1"
 set target_part $default_part
 
+# An .xdc only counts as a board pin-constraint file if it assigns PACKAGE_PIN.
+# Timing-only files (e.g. constraints/cache_timing.xdc) keep the OOC flow, since
+# cache_controller's 394 ports cannot fit the 106 user I/Os of the package.
+set has_pin_constraints 0
+foreach xdc_f $user_xdc_files {
+    set fh [open $xdc_f r]
+    set xdc_txt [read $fh]
+    close $fh
+    if {[regexp -nocase -line {^[^#]*PACKAGE_PIN} $xdc_txt]} {
+        set has_pin_constraints 1
+    }
+}
+
 puts "\n------------------------------------------------------------------------------"
 puts "FPGA Target Configuration:"
 if {[llength $user_xdc_files] == 0} {
@@ -84,6 +97,19 @@ add_files -norecurse [list \
 update_compile_order -fileset sources_1
 set_property top cache_controller [get_filesets sources_1]
 update_compile_order -fileset sources_1
+
+# Add constraint files to the project so GUI runs (synth_1/impl_1) see them too
+if {[llength $user_xdc_files] > 0} {
+    add_files -fileset constrs_1 -norecurse $user_xdc_files
+}
+
+# Without board pin constraints, make the project's synth_1 run Out-Of-Context
+# as well, so "Run Implementation" from the GUI does not insert IBUF/OBUFs and
+# fail in place_design with [Place 30-415] IO overutilization.
+if {!$has_pin_constraints} {
+    set_property -name {STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS} \
+        -value {-mode out_of_context} -objects [get_runs synth_1]
+}
 
 # Add Simulation Testbench
 add_files -fileset sim_1 -norecurse [file join $proj_root "tb" "tb_mem_sys.v"]
@@ -140,16 +166,15 @@ puts "==========================================================================
 # Determine whether Out-Of-Context mode should be used
 # cache_controller has 394 I/O signals which exceed xc7a35tcpg236-1 package pins (106)
 # Out-of-context synthesis allows synthesizing and implementing the IP fabric logic
-set has_pin_constraints 0
-if {[llength $user_xdc_files] > 0} {
-    read_xdc $user_xdc_files
-    set has_pin_constraints 1
-    puts "Running standard top-level synthesis with user constraints..."
+if {$has_pin_constraints} {
+    puts "Running standard top-level synthesis with user pin constraints..."
     synth_design -top cache_controller -part $target_part
 } else {
     puts "Running Out-Of-Context (OOC) synthesis for standalone IP block 'cache_controller'..."
     synth_design -top cache_controller -part $target_part -mode out_of_context
-    # Add a virtual 100 MHz clock constraint (10.000 ns period)
+}
+# Add a 100 MHz clock if no constraint file already defined one
+if {[llength [get_clocks -quiet clk]] == 0} {
     create_clock -period 10.000 -name clk [get_ports clk]
     puts "Created 100 MHz (10.000 ns) timing clock constraint on port 'clk'."
 }

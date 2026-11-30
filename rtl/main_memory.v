@@ -61,7 +61,6 @@ module main_memory #(
         if (!rst_n) begin
             busy           <= 1'b0;
             mem_resp_valid <= 1'b0;
-            mem_resp_rdata <= {LINE_WIDTH{1'b0}};
             latency_cnt    <= 32'd0;
             latched_addr   <= {ADDR_WIDTH{1'b0}};
             latched_we     <= 1'b0;
@@ -86,14 +85,26 @@ module main_memory #(
                 end else begin
                     busy           <= 1'b0;
                     mem_resp_valid <= 1'b1;
-
-                    if (latched_we) begin
-                        mem_array[line_idx] <= latched_wdata;
-                    end else begin
-                        mem_resp_rdata <= mem_array[line_idx];
-                    end
                 end
             end
+        end
+    end
+
+    // ------------------------------------------------------------------------
+    // Memory array access: kept in its own process with no reset so Vivado can
+    // infer block/distributed RAM (an async reset in the same process blocks
+    // RAM inference: [Synth 8-3391]). Same cycle as mem_resp_valid is raised.
+    // ------------------------------------------------------------------------
+    wire mem_done = busy && (latency_cnt == 0);
+
+    initial mem_resp_rdata = {LINE_WIDTH{1'b0}};
+
+    always @(posedge clk) begin
+        if (mem_done) begin
+            if (latched_we)
+                mem_array[line_idx] <= latched_wdata;
+            else
+                mem_resp_rdata <= mem_array[line_idx];
         end
     end
 
