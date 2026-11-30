@@ -47,14 +47,26 @@ module main_memory #(
 
     wire [LINE_ADDR_BITS-1:0] line_idx = latched_addr[OFFSET_BITS +: LINE_ADDR_BITS];
 
-    integer i, j;
-    // Deterministic memory initialization matching testbench golden model
-    initial begin
-        for (i = 0; i < NUM_LINES; i = i + 1) begin
-            for (j = 0; j < LINE_WORDS; j = j + 1) begin
-                mem_array[i][j*DATA_WIDTH +: DATA_WIDTH] = 32'h5A00_0000 | (((i * LINE_WORDS + j) * 4) & 32'h00FF_FFFF);
-            end
+    // Deterministic memory initialization matching testbench golden model:
+    // word at byte address A holds 0x5A000000 | (A & 0x00FFFFFF).
+    // Each line is built with shifts and assigned whole: Vivado synthesis
+    // ignores part-select writes indexed by a loop variable in an initial
+    // block ([Synth 8-311]), which left the hardware memory uninitialized.
+    function [LINE_WIDTH-1:0] init_line;
+        input integer line;
+        integer w;
+        begin
+            init_line = {LINE_WIDTH{1'b0}};
+            for (w = LINE_WORDS - 1; w >= 0; w = w - 1)
+                init_line = (init_line << DATA_WIDTH) |
+                            (32'h5A00_0000 | (((line * LINE_WORDS + w) * 4) & 32'h00FF_FFFF));
         end
+    endfunction
+
+    integer i;
+    initial begin
+        for (i = 0; i < NUM_LINES; i = i + 1)
+            mem_array[i] = init_line(i);
     end
 
     always @(posedge clk or negedge rst_n) begin

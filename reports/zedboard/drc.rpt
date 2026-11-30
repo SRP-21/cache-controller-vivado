@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date         : Mon Nov 30 11:43:50 2026
+| Date         : Mon Nov 30 13:13:24 2026
 | Host         : shrirangPC running 64-bit major release  (build 9200)
 | Command      : report_drc -file C:/Users/shrir/cache_controller_vivado/reports/zedboard/drc.rpt
 | Design       : zedboard_top
@@ -24,12 +24,15 @@ Table of Contents
       Design limits: <entire design considered>
            Ruledeck: default
              Max checks: <unlimited>
-             Checks found: 22
+             Checks found: 29
 +-----------+----------+----------------------------+--------+
 | Rule      | Severity | Description                | Checks |
 +-----------+----------+----------------------------+--------+
 | CHECK-3   | Warning  | Report rule limit reached  | 1      |
+| DPIP-1    | Warning  | Input pipelining           | 2      |
+| DPOP-2    | Warning  | MREG Output pipelining     | 2      |
 | REQP-1839 | Warning  | RAMB36 async control check | 20     |
+| REQP-1840 | Warning  | RAMB18 async control check | 3      |
 | ZPS7-1    | Warning  | PS7 block required         | 1      |
 +-----------+----------+----------------------------+--------+
 
@@ -38,6 +41,26 @@ Table of Contents
 CHECK-3#1 Warning
 Report rule limit reached  
 REQP-1839 rule limit reached: 20 violations have been found.
+Related violations: <none>
+
+DPIP-1#1 Warning
+Input pipelining  
+DSP u_bench/prod_c0 input u_bench/prod_c0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#2 Warning
+Input pipelining  
+DSP u_bench/prod_h0 input u_bench/prod_h0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPOP-2#1 Warning
+MREG Output pipelining  
+DSP u_bench/prod_c0 multiplier stage u_bench/prod_c0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#2 Warning
+MREG Output pipelining  
+DSP u_bench/prod_h0 multiplier stage u_bench/prod_h0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
 Related violations: <none>
 
 REQP-1839#1 Warning
@@ -97,47 +120,62 @@ Related violations: <none>
 
 REQP-1839#12 Warning
 RAMB36 async control check  
-The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[11]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[12]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1839#13 Warning
 RAMB36 async control check  
-The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[15]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[13]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1839#14 Warning
 RAMB36 async control check  
-The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[17]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[14]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1839#15 Warning
 RAMB36 async control check  
-The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[18]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1839#16 Warning
 RAMB36 async control check  
-The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[25]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1839#17 Warning
 RAMB36 async control check  
-The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[2]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[20]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1839#18 Warning
 RAMB36 async control check  
-The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[30]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[22]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1839#19 Warning
 RAMB36 async control check  
-The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[27]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1839#20 Warning
 RAMB36 async control check  
-The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[4]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB36E1 u_mem_sys/u_main_mem/mem_array_reg_0 has an input control pin u_mem_sys/u_main_mem/mem_array_reg_0/ENARDEN (net: u_mem_sys/u_main_mem/mem_array_reg_0_i_1_n_0) which is driven by a register (u_mem_sys/u_main_mem/latency_cnt_reg[28]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1840#1 Warning
+RAMB18 async control check  
+The RAMB18E1 u_text/s3_glyph_reg_0 has an input control pin u_text/s3_glyph_reg_0/ENARDEN (net: u_text/pwropt) which is driven by a register (rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1840#2 Warning
+RAMB18 async control check  
+The RAMB18E1 u_text/s3_glyph_reg_0 has an input control pin u_text/s3_glyph_reg_0/ENBWREN (net: u_text/pwropt) which is driven by a register (rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1840#3 Warning
+RAMB18 async control check  
+The RAMB18E1 u_text/s3_glyph_reg_1 has an input control pin u_text/s3_glyph_reg_1/ENARDEN (net: u_text/pwropt) which is driven by a register (rst_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 ZPS7-1#1 Warning

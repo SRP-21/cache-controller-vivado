@@ -41,7 +41,9 @@ add_files -norecurse [list \
     [file join $proj_root "rtl" "cache_controller.v"] \
     [file join $proj_root "rtl" "main_memory.v"] \
     [file join $proj_root "rtl" "top_mem_sys.v"] \
-    [file join $proj_root "rtl" "cache_traffic_gen.v"] \
+    [file join $proj_root "rtl" "cache_bench.v"] \
+    [file join $proj_root "rtl" "oled_ctrl.v"] \
+    [file join $proj_root "rtl" "oled_text.v"] \
     [file join $proj_root "rtl" "zedboard_top.v"] \
 ]
 set_property top zedboard_top [get_filesets sources_1]

@@ -56,12 +56,24 @@ set_property PACKAGE_PIN U14 [get_ports {LD[7]}]
 set_property IOSTANDARD LVCMOS33 [get_ports {LD[*]}]
 
 # ------------------------------------------------------------------------------
+# On-board 128x32 OLED, SSD1306 over SPI (Bank 13, 3.3 V)
+# ------------------------------------------------------------------------------
+set_property PACKAGE_PIN U10  [get_ports OLED_DC]
+set_property PACKAGE_PIN U9   [get_ports OLED_RES]
+set_property PACKAGE_PIN AB12 [get_ports OLED_SCLK]
+set_property PACKAGE_PIN AA12 [get_ports OLED_SDIN]
+set_property PACKAGE_PIN U11  [get_ports OLED_VBAT]
+set_property PACKAGE_PIN U12  [get_ports OLED_VDD]
+set_property IOSTANDARD LVCMOS33 [get_ports {OLED_*}]
+
+# ------------------------------------------------------------------------------
 # Timing exceptions: buttons/switches are asynchronous (synchronized in RTL),
-# LEDs are human-visible only.
+# LEDs are human-visible, OLED SPI runs at clk/32 from registered outputs.
 # ------------------------------------------------------------------------------
 set_false_path -from [get_ports BTNC]
 set_false_path -from [get_ports {SW[*]}]
 set_false_path -to   [get_ports {LD[*]}]
+set_false_path -to   [get_ports {OLED_*}]
 
 # ------------------------------------------------------------------------------
 # Bitstream / configuration
